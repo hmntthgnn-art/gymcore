@@ -132,7 +132,74 @@
     }));
     box.innerHTML = results.map(r => `<div class="record-row"><span>${escapeHtml(r.label)}</span><b>${r.error ? "Restricted / unavailable" : `${r.count ?? 0} records`}</b></div>`).join("");
   }
+  // GYM OWNER APPLICATION
+  async function loadOwnerApplication() {
+    const panel = $("ownerApplicationPanel");
+    const form = $("ownerApplicationForm");
+    const msg = $("ownerApplicationMessage");
 
+    if (currentProfile.role !== "gym_member") {
+      panel.classList.add("hidden");
+      return;
+    }
+
+    panel.classList.remove("hidden");
+
+    const { data, error } = await client
+      .from("gym_owner_applications")
+      .select("status")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) {
+      msg.textContent = error.message;
+      msg.className = "message error";
+      return;
+    }
+
+    if (data) {
+      form.classList.add("hidden");
+      msg.textContent = `Your application status: ${data.status.toUpperCase()}`;
+      msg.className = "message success";
+    }
+  }
+
+  $("ownerApplicationForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const button = $("ownerApplicationForm").querySelector("button");
+    const msg = $("ownerApplicationMessage");
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+      const { error } = await client
+        .from("gym_owner_applications")
+        .insert({
+          user_id: currentUser.id,
+          gym_name: $("applicationGymName").value.trim(),
+          gym_address: $("applicationGymAddress").value.trim(),
+          contact_number: $("applicationContact").value.trim(),
+          message: $("applicationMessage").value.trim()
+        });
+
+      if (error) throw error;
+
+      msg.textContent = "Application submitted successfully!";
+      msg.className = "message success";
+
+      $("ownerApplicationForm").reset();
+      await loadOwnerApplication();
+
+    } catch (error) {
+      msg.textContent = error.message;
+      msg.className = "message error";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Submit Application →";
+    }
+  });
   $("refreshBtn").addEventListener("click", () => currentProfile && loadRoleData(currentProfile));
   $("signOutBtn").addEventListener("click", async () => {
     if (!client) return;
