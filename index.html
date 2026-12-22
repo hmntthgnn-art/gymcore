@@ -11,103 +11,202 @@
   <title>GYMCORE — Gym Management</title>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">G</span><span>GYM<span class="accent">CORE</span><small>FITNESS MANAGEMENT</small></span></a>
-    <div class="top-actions"><span id="connectionStatus" class="status"><i></i> Connecting</span><button id="signOutBtn" class="btn btn-quiet hidden">Sign out</button></div>
+    <a class="brand" href="#">
+      <span class="brand-mark">G</span>
+      <span>GYM<span class="accent">CORE</span><small>FITNESS MANAGEMENT</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="connectionStatus" class="status"><i></i> Connecting</span>
+      <button id="signOutBtn" class="btn btn-quiet hidden">Sign out</button>
+    </div>
   </header>
 
   <main class="shell">
+
     <section id="authView" class="auth-layout">
       <div class="hero-copy">
         <div class="eyebrow"><span></span> THE OPERATING SYSTEM FOR FITNESS</div>
         <h1>Build stronger<br>gyms. <em>Smarter.</em></h1>
         <p>One workspace for gym owners, members and administrators. Manage memberships, attendance and the business behind every rep.</p>
-        <div class="feature-row"><div><b>01</b><span>Memberships</span></div><div><b>02</b><span>Attendance</span></div><div><b>03</b><span>Progress</span></div></div>
+        <div class="feature-row">
+          <div><b>01</b><span>Memberships</span></div>
+          <div><b>02</b><span>Attendance</span></div>
+          <div><b>03</b><span>Progress</span></div>
+        </div>
       </div>
+
       <section class="auth-card">
-        <div class="card-heading"><span class="eyebrow">WELCOME TO GYMCORE</span><h2 id="authTitle">Sign in</h2><p id="authSubtitle">Access your fitness workspace.</p></div>
-        <div class="tabs"><button class="tab active" id="loginTab">Sign in</button><button class="tab" id="registerTab">Create account</button></div>
+        <div class="card-heading">
+          <span class="eyebrow">WELCOME TO GYMCORE</span>
+          <h2 id="authTitle">Sign in</h2>
+          <p id="authSubtitle">Access your fitness workspace.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="loginTab">Sign in</button>
+          <button class="tab" id="registerTab">Create account</button>
+        </div>
+
         <form id="authForm">
-          <label id="nameLabel" class="hidden">Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label>
-          <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
-          <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
-          <label id="phoneLabel" class="hidden">Phone number <span class="muted">(optional)</span><input id="phone" type="tel" autocomplete="tel" placeholder="+977 98XXXXXXXX"></label>
-          <button id="submitAuth" class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+          <label id="nameLabel" class="hidden">
+            Full name
+            <input id="fullName" autocomplete="name" placeholder="Your full name">
+          </label>
+
+          <label>
+            Email address
+            <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
+          </label>
+
+          <label>
+            Password
+            <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+          </label>
+
+          <label id="phoneLabel" class="hidden">
+            Phone number <span class="muted">(optional)</span>
+            <input id="phone" type="tel" autocomplete="tel" placeholder="+977 98XXXXXXXX">
+          </label>
+
+          <button id="submitAuth" class="btn btn-primary full" type="submit">
+            Sign in <span>→</span>
+          </button>
         </form>
-        <p class="fineprint">New public accounts are assigned the <b>Gym Member</b> role. Gym Owner access requires administrator approval.</p>
+
+        <p class="fineprint">
+          New public accounts are assigned the <b>Gym Member</b> role.
+          Gym Owner access requires administrator approval.
+        </p>
+
         <div id="authMessage" class="message" role="status"></div>
       </section>
     </section>
 
     <section id="dashboardView" class="dashboard hidden">
-      <div class="welcome-row"><div><div class="eyebrow">YOUR WORKSPACE</div><h1 id="welcomeTitle">Welcome back</h1><p id="welcomeText">Here is your GYMCORE overview.</p></div><span id="roleBadge" class="role-badge">MEMBER</span></div>
-      <div id="statsGrid" class="stats-grid"></div>
-      <div class="panel-grid">
-        <section class="panel"><div class="panel-title"><div><span class="eyebrow">ACCOUNT</span><h3>Profile details</h3></div><span class="panel-icon">◈</span></div><div id="profileDetails" class="detail-list"></div></section>
-        <section class="panel"><div class="panel-title"><div><span class="eyebrow">QUICK ACCESS</span><h3>Workspace</h3></div><span class="panel-icon">↗</span></div><div id="quickLinks" class="quick-links"></div></section>
+
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR WORKSPACE</div>
+          <h1 id="welcomeTitle">Welcome back</h1>
+          <p id="welcomeText">Here is your GYMCORE overview.</p>
+        </div>
+        <span id="roleBadge" class="role-badge">MEMBER</span>
       </div>
-      <section class="panel data-panel"><div class="panel-title"><div><span class="eyebrow">LIVE DATA</span><h3 id="dataTitle">Your activity</h3></div><button class="btn btn-outline btn-small" id="refreshBtn">Refresh ↻</button></div><div id="dataContent" class="empty-state">Loading your workspace…</div></section>
-      <p class="dashboard-note">Data shown here is retrieved from your connected Supabase project and is limited by your database permissions.</p>
-      <!-- Gym Owner Application -->
-<section id="ownerApplicationPanel" class="panel hidden">
-  <div class="panel-title">
-    <div>
-      <span class="eyebrow">GYM OWNER PROGRAM</span>
-      <h3>Apply for Gym Owner Access</h3>
-    </div>
-  </div>
 
-  <form id="ownerApplicationForm">
+      <div id="statsGrid" class="stats-grid"></div>
 
-    <label>
-      Gym Name
-      <input
-        type="text"
-        id="applicationGymName"
-        required
-        placeholder="Enter your gym name">
-    </label>
+      <div class="panel-grid">
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">ACCOUNT</span>
+              <h3>Profile details</h3>
+            </div>
+            <span class="panel-icon">◈</span>
+          </div>
+          <div id="profileDetails" class="detail-list"></div>
+        </section>
 
-    <label>
-      Gym Address
-      <input
-        type="text"
-        id="applicationGymAddress"
-        required
-        placeholder="Enter gym address">
-    </label>
+        <section class="panel">
+          <div class="panel-title">
+            <div>
+              <span class="eyebrow">QUICK ACCESS</span>
+              <h3>Workspace</h3>
+            </div>
+            <span class="panel-icon">↗</span>
+          </div>
+          <div id="quickLinks" class="quick-links"></div>
+        </section>
+      </div>
 
-    <label>
-      Contact Number
-      <input
-        type="tel"
-        id="applicationContact"
-        required
-        placeholder="98XXXXXXXX">
-    </label>
+      <section class="panel data-panel">
+        <div class="panel-title">
+          <div>
+            <span class="eyebrow">LIVE DATA</span>
+            <h3 id="dataTitle">Your activity</h3>
+          </div>
+          <button class="btn btn-outline btn-small" id="refreshBtn">Refresh ↻</button>
+        </div>
+        <div id="dataContent" class="empty-state">Loading your workspace…</div>
+      </section>
 
-    <label>
-      Why do you want to become a Gym Owner?
-      <textarea
-        id="applicationMessage"
-        rows="4"
-        placeholder="Tell us about your gym"></textarea>
-    </label>
+      <p class="dashboard-note">
+        Data shown here is retrieved from your connected Supabase project and is limited by your database permissions.
+      </p>
 
-    <button type="submit" class="btn btn-primary">
-      Submit Application →
-    </button>
+      <!-- GYM MEMBER APPLICATION PANEL -->
+      <section id="ownerApplicationPanel" class="panel hidden">
+        <div class="panel-title">
+          <div>
+            <span class="eyebrow">GYM OWNER PROGRAM</span>
+            <h3>Apply for Gym Owner Access</h3>
+          </div>
+        </div>
 
-  </form>
+        <form id="ownerApplicationForm">
+          <label>
+            Gym Name
+            <input type="text" id="applicationGymName" required placeholder="Enter your gym name">
+          </label>
 
-  <div id="ownerApplicationMessage" class="message"></div>
-</section>
+          <label>
+            Gym Address
+            <input type="text" id="applicationGymAddress" required placeholder="Enter gym address">
+          </label>
+
+          <label>
+            Contact Number
+            <input type="tel" id="applicationContact" required placeholder="98XXXXXXXX">
+          </label>
+
+          <label>
+            About your gym
+            <textarea id="applicationMessage" rows="4" placeholder="Tell us about your gym"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">
+            Submit Application →
+          </button>
+        </form>
+
+        <div id="ownerApplicationMessage" class="message"></div>
+      </section>
+
+      <!-- SUPER ADMIN APPLICATION APPROVAL PANEL -->
+      <section id="adminApplicationsPanel" class="panel hidden">
+
+        <div class="panel-title">
+          <div>
+            <span class="eyebrow">ADMINISTRATION</span>
+            <h3>Gym Owner Applications</h3>
+          </div>
+
+          <button id="refreshApplicationsBtn" class="btn btn-outline btn-small" type="button">
+            Refresh ↻
+          </button>
+        </div>
+
+        <div id="adminApplicationsList" class="empty-state">
+          Loading applications...
+        </div>
+
+      </section>
+
     </section>
   </main>
-  <footer><span>© <span id="year"></span> GYMCORE</span><span>TRAIN HARD. MANAGE SMART.</span></footer>
+
+  <footer>
+    <span>© <span id="year"></span> GYMCORE</span>
+    <span>TRAIN HARD. MANAGE SMART.</span>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
