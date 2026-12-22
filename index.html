@@ -49,6 +49,60 @@
       </div>
       <section class="panel data-panel"><div class="panel-title"><div><span class="eyebrow">LIVE DATA</span><h3 id="dataTitle">Your activity</h3></div><button class="btn btn-outline btn-small" id="refreshBtn">Refresh ↻</button></div><div id="dataContent" class="empty-state">Loading your workspace…</div></section>
       <p class="dashboard-note">Data shown here is retrieved from your connected Supabase project and is limited by your database permissions.</p>
+      <!-- Gym Owner Application -->
+<section id="ownerApplicationPanel" class="panel hidden">
+  <div class="panel-title">
+    <div>
+      <span class="eyebrow">GYM OWNER PROGRAM</span>
+      <h3>Apply for Gym Owner Access</h3>
+    </div>
+  </div>
+
+  <form id="ownerApplicationForm">
+
+    <label>
+      Gym Name
+      <input
+        type="text"
+        id="applicationGymName"
+        required
+        placeholder="Enter your gym name">
+    </label>
+
+    <label>
+      Gym Address
+      <input
+        type="text"
+        id="applicationGymAddress"
+        required
+        placeholder="Enter gym address">
+    </label>
+
+    <label>
+      Contact Number
+      <input
+        type="tel"
+        id="applicationContact"
+        required
+        placeholder="98XXXXXXXX">
+    </label>
+
+    <label>
+      Why do you want to become a Gym Owner?
+      <textarea
+        id="applicationMessage"
+        rows="4"
+        placeholder="Tell us about your gym"></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-primary">
+      Submit Application →
+    </button>
+
+  </form>
+
+  <div id="ownerApplicationMessage" class="message"></div>
+</section>
     </section>
   </main>
   <footer><span>© <span id="year"></span> GYMCORE</span><span>TRAIN HARD. MANAGE SMART.</span></footer>
