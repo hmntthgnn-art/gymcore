@@ -92,6 +92,7 @@
     renderStats(profile);
     renderQuickLinks(profile);
     await loadRoleData(profile);
+    await loadOwnerApplication();
   }
 
   function roleDescription(role) {
