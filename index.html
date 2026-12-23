@@ -195,6 +195,78 @@
         </div>
 
       </section>
+      <!-- MEMBER MANAGEMENT -->
+<section id="memberManagementPanel" class="panel hidden">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">GYM MANAGEMENT</span>
+      <h2>Member Management</h2>
+      <p>Add and manage your gym members.</p>
+    </div>
+  </div>
+
+  <form id="addMemberForm" class="form-grid">
+    <label>
+      Full Name
+      <input type="text" id="memberFullName" required
+        placeholder="Enter member name">
+    </label>
+
+    <label>
+      Phone Number
+      <input type="tel" id="memberPhone" required
+        placeholder="Enter phone number">
+    </label>
+
+    <label>
+      Email (Optional)
+      <input type="email" id="memberEmail"
+        placeholder="Enter email">
+    </label>
+
+    <label>
+      Date of Birth
+      <input type="date" id="memberDob">
+    </label>
+
+    <label>
+      Gender
+      <select id="memberGender">
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </label>
+
+    <label>
+      Address
+      <input type="text" id="memberAddress"
+        placeholder="Enter address">
+    </label>
+
+    <button type="submit" id="addMemberBtn" class="btn btn-primary">
+      Add Member →
+    </button>
+  </form>
+
+  <div id="memberMessage" class="message"></div>
+
+  <div class="section-heading">
+    <h3>Registered Members</h3>
+    <button type="button" id="refreshMembersBtn"
+      class="btn btn-outline btn-small">
+      Refresh
+    </button>
+  </div>
+
+  <input type="search" id="memberSearch"
+    placeholder="Search by name or phone number...">
+
+  <div id="membersList" class="application-list">
+    Loading members...
+  </div>
+</section>
 
     </section>
   </main>
