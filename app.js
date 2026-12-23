@@ -128,6 +128,7 @@
     renderQuickLinks(profile);
 
     await loadRoleData(profile);
+    await initMemberManagement(profile);
     await loadOwnerApplication();
     await loadAdminApplications();
   }
@@ -377,7 +378,169 @@
 
     setMode("login");
   });
+// =====================================
+// GYMCORE MEMBER MANAGEMENT
+// =====================================
 
+let memberManagementInitialized = false;
+let allMembers = [];
+
+async function initMemberManagement(profile) {
+  const panel = $("memberManagementPanel");
+
+  // Only Gym Owners can manage members
+  if (profile.role !== "gym_owner") {
+    panel.classList.add("hidden");
+    return;
+  }
+
+  panel.classList.remove("hidden");
+
+  if (!profile.gym_id) {
+    $("memberMessage").textContent = "Your account is not linked to a gym.";
+    $("memberMessage").className = "message error";
+    return;
+  }
+
+  if (!memberManagementInitialized) {
+    memberManagementInitialized = true;
+
+    // Add member
+    $("addMemberForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const button = $("addMemberBtn");
+      const msg = $("memberMessage");
+
+      button.disabled = true;
+      button.textContent = "Adding member...";
+
+      try {
+        const { error } = await client.from("members").insert({
+          gym_id: currentProfile.gym_id,
+          full_name: $("memberFullName").value.trim(),
+          phone: $("memberPhone").value.trim(),
+          email: $("memberEmail").value.trim() || null,
+          date_of_birth: $("memberDob").value || null,
+          gender: $("memberGender").value || null,
+          address: $("memberAddress").value.trim() || null
+        });
+
+        if (error) throw error;
+
+        msg.textContent = "Member added successfully!";
+        msg.className = "message success";
+
+        $("addMemberForm").reset();
+
+        await loadMembers();
+
+      } catch (error) {
+        msg.textContent = error.message;
+        msg.className = "message error";
+      } finally {
+        button.disabled = false;
+        button.textContent = "Add Member →";
+      }
+    });
+
+    // Refresh members
+    $("refreshMembersBtn").addEventListener("click", loadMembers);
+
+    // Search members
+    $("memberSearch").addEventListener("input", renderMembers);
+
+    // Delete member
+    $("membersList").addEventListener("click", async (event) => {
+      const button = event.target.closest("[data-delete-member]");
+      if (!button) return;
+
+      const memberId = button.dataset.deleteMember;
+
+      if (!confirm("Are you sure you want to delete this member?")) return;
+
+      button.disabled = true;
+
+      const { error } = await client.from("members")
+        .delete()
+        .eq("id", memberId)
+        .eq("gym_id", currentProfile.gym_id);
+
+      if (error) {
+        alert("Could not delete member: " + error.message);
+      } else {
+        alert("Member deleted successfully.");
+        await loadMembers();
+      }
+    });
+  }
+
+  await loadMembers();
+}
+
+// Load members belonging to the current gym
+async function loadMembers() {
+  const list = $("membersList");
+
+  list.textContent = "Loading members...";
+
+  const { data, error } = await client.from("members")
+    .select("id, full_name, phone, email, created_at")
+    .eq("gym_id", currentProfile.gym_id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.textContent = "Could not load members: " + error.message;
+    return;
+  }
+
+  allMembers = data || [];
+  renderMembers();
+}
+
+// Display and search members
+function renderMembers() {
+  const list = $("membersList");
+  const search = $("memberSearch").value.trim().toLowerCase();
+
+  const filtered = allMembers.filter(member =>
+    member.full_name.toLowerCase().includes(search) ||
+    member.phone.toLowerCase().includes(search)
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty-state">No members found.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(member => `
+    <article class="application-card">
+      <div class="application-heading">
+        <div>
+          <span class="eyebrow">GYM MEMBER</span>
+          <h4>${escapeHtml(member.full_name)}</h4>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline btn-small"
+          data-delete-member="${escapeHtml(member.id)}">
+          Delete
+        </button>
+      </div>
+
+      <div class="detail-list">
+        <div class="detail-row">
+          <span>Phone</span>
+          <b>${escapeHtml(member.phone)}</b>
+        </div>
+        <div class="detail-row">
+          <span>Email</span>
+          <b>${escapeHtml(member.email || "Not provided")}</b>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
   async function init() {
     if (!client) {
       setStatus("Configuration error", false);
