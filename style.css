@@ -113,3 +113,79 @@
     padding: 14px;
   }
 }
+/* MEMBERSHIP PACKAGE MANAGEMENT */
+
+#membershipPackagesPanel {
+  margin-top: 24px;
+}
+
+#membershipPackagesPanel .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+#membershipPackagesPanel .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+#membershipPackagesPanel label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+#membershipPackagesPanel input {
+  width: 100%;
+  padding: 12px;
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+#membershipPackagesPanel input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+#membershipPackagesPanel .form-grid button {
+  width: fit-content;
+  min-width: 150px;
+}
+
+#packagesList {
+  display: grid;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+#packagesList .application-card {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+#packagesList h4 {
+  margin: 8px 0;
+  color: var(--green);
+}
+
+@media (max-width: 600px) {
+  #membershipPackagesPanel .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #membershipPackagesPanel .form-grid button {
+    width: 100%;
+  }
+}
