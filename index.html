@@ -237,6 +237,76 @@
         <option value="Female">Female</option>
         <option value="Other">Other</option>
       </select>
+      <!-- MEMBERSHIP PACKAGE MANAGEMENT -->
+<section id="membershipPackagesPanel" class="panel hidden">
+
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">GYM MANAGEMENT</span>
+      <h2>Membership Packages</h2>
+      <p>Create and manage membership plans for your gym.</p>
+    </div>
+  </div>
+
+  <form id="addPackageForm" class="form-grid">
+
+    <label>
+      Package Name
+      <input
+        type="text"
+        id="packageName"
+        placeholder="Example: Monthly Plan"
+        required
+      >
+    </label>
+
+    <label>
+      Duration (Days)
+      <input
+        type="number"
+        id="packageDuration"
+        placeholder="Example: 30"
+        min="1"
+        required
+      >
+    </label>
+
+    <label>
+      Membership Fee (NPR)
+      <input
+        type="number"
+        id="packageFee"
+        placeholder="Example: 1500"
+        min="0"
+        step="0.01"
+        required
+      >
+    </label>
+
+    <button type="submit" id="addPackageBtn" class="btn btn-primary">
+      Create Package →
+    </button>
+
+  </form>
+
+  <div id="packageMessage" class="message"></div>
+
+  <div class="section-heading">
+    <h3>Available Packages</h3>
+    <button
+      type="button"
+      id="refreshPackagesBtn"
+      class="btn btn-outline btn-small"
+    >
+      Refresh
+    </button>
+  </div>
+
+  <div id="packagesList" class="application-list">
+    No packages loaded.
+  </div>
+
+</section>
     </label>
 
     <label>
